@@ -1,10 +1,10 @@
 #include <math.h>
 #include "funcs.h"
 
-int root_interations = 0;
+int root_iterations = 0;
 
 double root(double (*f)(double), double (*g)(double), double a, double b, double eps) {
-    root_interations = 0;
+    root_iterations = 0;
 
     double q_a = f(a) - g(a);
     double q_b = f(b) - g(b);
@@ -21,7 +21,7 @@ double root(double (*f)(double), double (*g)(double), double a, double b, double
     }
 
     while (fabs(a - b) >= eps) {
-        ++root_interations;
+        ++root_iterations;
         double mid = (a + b) / 2;
         double q_mid = f(mid) - g(mid);
 
