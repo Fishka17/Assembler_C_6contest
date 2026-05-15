@@ -13,7 +13,31 @@ double f1_sub_f3(double x) {
     return f1(x) - f3(x);
 }
 
+// double test_x2(double x) {
+//     return x * x;
+// }
+
+// double test_four(double x) {
+//     (void)x;
+//     return 4.0;
+// }
+
+// double test_x(double x) {
+//     return x;
+// }
+
 int main(int argc, char **argv) {
+    //test func_root
+    // printf("Test root: x^2 = 4 on [0, 3]\n");
+    // printf("Expected: 2.000000\n");
+    // printf("Result: %.6f\n", root(test_x2, test_four, 0.0, 3.0, EPS1));
+    // return 0;
+    //test func_integral
+    // printf("Test integral: integral of x on [0, 1]\n");
+    // printf("Expected: 0.500000\n");
+    // printf("Result: %.6f\n", integral(test_x, 0.0, 1.0, EPS2));
+    // return 0;
+
     int need_roots = 0; // 1 => print roots
     int need_iterations = 0; // 1 => print iterations
 
