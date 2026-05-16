@@ -24,15 +24,12 @@ double (*get_func_from_num(int num))(double) {
         return f3;
     default:
         return NULL;
-        break;
     }
 }
 
 int main(int argc, char **argv) {
     int need_roots = 0; // 1 => print roots
     int need_iterations = 0; // 1 => print iterations
-    int need_test_roots = 0; // 1 => find root for certain funcs and period
-    int need_test_integral = 0; // 1 => find integral for certain func and period
 
     for (int i = 1; i < argc; ++i) {
         if (strcmp(argv[i], "--roots") == 0) {
@@ -56,7 +53,7 @@ int main(int argc, char **argv) {
                 }
 
                 double res = root(f, g, a, b, eps);
-                printf("roots = %lf\n", res);
+                printf("root = %lf\n", res);
                 printf("iterations = %d\n", root_iterations);
                 return 0;
             } else {
