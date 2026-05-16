@@ -80,8 +80,16 @@ int main(int argc, char **argv) {
                 return 1;
             }
         } else if (strcmp(argv[i], "--help") == 0) {
-            printf("Usage: ./program [--roots] [--iterations] [--test-root] \
-                [--test-integral] [--help]\n");
+            printf("./program\n");
+            printf("./program [--roots]\n");
+            printf("./program [--iterations]\n");
+            printf("./program [--test-root] f g a b eps\n");
+            printf("./program [--test-integral] f a b eps\n");
+            printf("./program [--help]\n\n");
+            printf("Functions numbers:\n");
+            printf("1 = f1\n");
+            printf("2 = f2\n");
+            printf("3 = f3\n");
             return 0;
         } else {
             printf("Unknown option: %s\n", argv[i]);
