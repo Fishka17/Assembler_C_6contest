@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "funcs.h"
 #include <string.h>
+#include <stdlib.h>
 
 #define EPS1 0.00001
 #define EPS2 0.00001
@@ -13,41 +14,57 @@ double f1_sub_f3(double x) {
     return f1(x) - f3(x);
 }
 
-// double test_x2(double x) {
-//     return x * x;
-// }
-
-// double test_four(double x) {
-//     (void)x;
-//     return 4.0;
-// }
-
-// double test_x(double x) {
-//     return x;
-// }
+double (*get_func_from_num(int num))(double) {
+    switch (num) {
+    case 1:
+        return f1;
+    case 2:
+        return f2;
+    case 3:
+        return f3;
+    default:
+        return NULL;
+        break;
+    }
+}
 
 int main(int argc, char **argv) {
-    //test func_root
-    // printf("Test root: x^2 = 4 on [0, 3]\n");
-    // printf("Expected: 2.000000\n");
-    // printf("Result: %.6f\n", root(test_x2, test_four, 0.0, 3.0, EPS1));
-    // return 0;
-    //test func_integral
-    // printf("Test integral: integral of x on [0, 1]\n");
-    // printf("Expected: 0.500000\n");
-    // printf("Result: %.6f\n", integral(test_x, 0.0, 1.0, EPS2));
-    // return 0;
-
     int need_roots = 0; // 1 => print roots
     int need_iterations = 0; // 1 => print iterations
+    int need_test_roots = 0; // 1 => find root for certain funcs and period
+    int need_test_integral = 0; // 1 => find integral for certain func and period
 
     for (int i = 1; i < argc; ++i) {
         if (strcmp(argv[i], "--roots") == 0) {
             need_roots = 1;
         } else if (strcmp(argv[i], "--iterations") == 0) {
             need_iterations = 1;
+        } else if (strcmp(argv[i], "--test-root") == 0) {
+            if (argc == 7) { // check for 5 args after --test-root
+                int f_num = atoi(argv[2]);
+                int g_num = atoi(argv[3]);
+                double a = atof(argv[4]);
+                double b = atof(argv[5]);
+                double eps = atof(argv[6]);
+
+                double (*f)(double) = get_func_from_num(f_num);
+                double (*g)(double) = get_func_from_num(g_num);
+
+                if (f == NULL || g == NULL) {
+                    printf("Wrong number of func\n");
+                    return 1;
+                }
+
+                double res = root(f, g, a, b, eps);
+                printf("roots = %lf\n", res);
+                printf("iterations = %d\n", root_iterations);
+                return 0;
+            } else {
+                printf("Wrong number of arguments\n");
+                return 1;
+            }
         } else if (strcmp(argv[i], "--help") == 0) {
-            printf("Usage: ./prog [--roots] [--iterations] [--help]\n");
+            printf("Usage: ./program [--roots] [--iterations] [--help]\n");
             return 0;
         } else {
             printf("Unknown option: %s\n", argv[i]);
