@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
                 return 1;
             }
         } else if (strcmp(argv[i], "--test-integral") == 0) {
-            if (argc == 6) { // check for 5 args after --test-root
+            if (argc == 6) { // check for 4 args after --test-root
                 int f_num = atoi(argv[2]);
                 double a = atof(argv[3]);
                 double b = atof(argv[4]);

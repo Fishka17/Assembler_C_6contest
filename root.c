@@ -1,8 +1,10 @@
 #include <math.h>
 #include "funcs.h"
 
+// The number of iterations performed during the last root() call.
 int root_iterations = 0;
 
+#ifdef ROOT_BISECTION
 double root(double (*f)(double), double (*g)(double), double a, double b, double eps) {
     root_iterations = 0;
 
@@ -40,3 +42,4 @@ double root(double (*f)(double), double (*g)(double), double a, double b, double
     }
     return (a + b) / 2;
 }
+#endif

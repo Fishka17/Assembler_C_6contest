@@ -1,6 +1,8 @@
 #include <math.h>
 #include "funcs.h"
 
+// Calculates the integral according to the formula of rectangles with 
+// a fixed number of segments n.
 static double rect_integral(double (*f)(double), double a, double b, int n) {
     double h = (b - a) / n; // count step
     double sum = 0;
@@ -10,7 +12,7 @@ static double rect_integral(double (*f)(double), double a, double b, int n) {
     }
     return sum * h;
 }
-
+#ifdef RECTANGLE_METHOD
 double integral(double (*f)(double), double a, double b, double eps) {
     int n = 1;
     double prev = rect_integral(f, a, b, n);
@@ -25,3 +27,4 @@ double integral(double (*f)(double), double a, double b, double eps) {
 
     return cur;
 }
+#endif
