@@ -46,7 +46,6 @@ int main(int argc, char **argv) {
 
                 double (*f)(double) = get_func_from_num(f_num);
                 double (*g)(double) = get_func_from_num(g_num);
-
                 if (f == NULL || g == NULL) {
                     printf("Wrong number of func\n");
                     return 1;
@@ -60,8 +59,29 @@ int main(int argc, char **argv) {
                 printf("Wrong number of arguments\n");
                 return 1;
             }
+        } else if (strcmp(argv[i], "--test-integral") == 0) {
+            if (argc == 6) { // check for 5 args after --test-root
+                int f_num = atoi(argv[2]);
+                double a = atof(argv[3]);
+                double b = atof(argv[4]);
+                double eps = atof(argv[5]);
+
+                double (*f)(double) = get_func_from_num(f_num);
+                if (f == NULL) {
+                    printf("Wrong number of func\n");
+                    return 1;
+                }
+
+                double res = integral(f, a, b, eps);
+                printf("integral = %lf\n", res);
+                return 0;
+            } else {
+                printf("Wrong number of arguments\n");
+                return 1;
+            }
         } else if (strcmp(argv[i], "--help") == 0) {
-            printf("Usage: ./program [--roots] [--iterations] [--help]\n");
+            printf("Usage: ./program [--roots] [--iterations] [--test-root] \
+                [--test-integral] [--help]\n");
             return 0;
         } else {
             printf("Unknown option: %s\n", argv[i]);
